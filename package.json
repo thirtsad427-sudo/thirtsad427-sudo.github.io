@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-thirtsa-dogble",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o assets/site.css --minify",
+    "watch:css": "tailwindcss -i src/input.css -o assets/site.css --watch",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": { "tailwindcss": "^4.3.5", "@tailwindcss/cli": "^4.3.5" }
+}
