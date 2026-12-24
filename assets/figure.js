@@ -40,7 +40,7 @@ window.Figures = (() => {
   const frame = (ctx, w, h, pad) => ({ X: x => pad + x * (w - 2 * pad), Y: y => h - pad - y * (h - 2 * pad) });
   const dot = (ctx, x, y, r, fill, stroke) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); } };
   const axes = (ctx, w, h, pad, C) => { ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad, pad * 0.6); ctx.lineTo(pad, h - pad); ctx.lineTo(w - pad * 0.6, h - pad); ctx.stroke(); };
-  const mono = (ctx, size) => { ctx.font = `${size}px "JetBrains Mono", ui-monospace, monospace`; };
+  const mono = (ctx, size) => { ctx.font = `500 ${size}px "Poppins", ui-sans-serif, system-ui, sans-serif`; };
 
   const scenes = {
     regression(ctx, w, h, t, C, o) {
@@ -87,7 +87,7 @@ window.Figures = (() => {
       const box = (p, label, hot) => { const x = p[0] - (p === nodes.d ? 7 * u : bw / 2), ww = p === nodes.d ? 14 * u : bw;
         ctx.fillStyle = hot ? C.accent : C.card; ctx.strokeStyle = hot ? C.accent : C.ink; ctx.lineWidth = Math.max(1, u * 0.3);
         ctx.beginPath(); ctx.roundRect(x, p[1] - bh / 2, ww, bh, u * 1.5); ctx.fill(); ctx.stroke();
-        if (o.labels) { ctx.fillStyle = hot ? C.card : C.ink; ctx.font = `600 ${Math.max(9, u * 2.6)}px "Inter Tight", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(label, x + ww / 2, p[1]); ctx.textAlign = "start"; ctx.textBaseline = "alphabetic"; } };
+        if (o.labels) { ctx.fillStyle = hot ? C.card : C.ink; ctx.font = `600 ${Math.max(9, u * 2.6)}px "Poppins", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(label, x + ww / 2, p[1]); ctx.textAlign = "start"; ctx.textBaseline = "alphabetic"; } };
       // jeton qui circule : départ → collecter → analyser → passerelle → corriger → analyser → passerelle → décider
       const stops = ["s", "a", "b", "g", "c", "b", "g", "d", "e"], k = t * (stops.length - 1), i = Math.min(Math.floor(k), stops.length - 2), f = ease(k - i);
       const cur = stops[Math.round(k)];
@@ -122,7 +122,7 @@ window.Figures = (() => {
       const pos = { A: [x0, cy - u], B: [x0 + 4 * u, cy - 1.5 * u], C: [x0 + 8 * u, cy - u] };
       const k = Math.min(3.999, t * 4.4), cell = Math.floor(k), f = k - cell, ci = cell >> 1, cj = cell & 1, done = t * 4.4 >= 4;
       const num = (v, x, y, col) => { ctx.fillStyle = col; ctx.fillText(String(v), x + u / 2, y + u / 2); };
-      ctx.font = `600 ${Math.max(o.labels ? 8 : 3, u * 0.42)}px "JetBrains Mono", ui-monospace, monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `600 ${Math.max(o.labels ? 8 : 3, u * 0.42)}px "Poppins", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       const hl = (x, y, ww, hh) => { ctx.fillStyle = C.accent; ctx.globalAlpha = 0.14; ctx.fillRect(x, y, ww, hh); ctx.globalAlpha = 1; ctx.strokeStyle = C.accent; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, ww, hh); };
       const bracket = (x, y, cols, rows) => { ctx.strokeStyle = C.ink; ctx.lineWidth = Math.max(1, u * 0.06); const W = cols * u, H = rows * u, s = u * 0.18;
         ctx.beginPath(); ctx.moveTo(x + s, y); ctx.lineTo(x, y); ctx.lineTo(x, y + H); ctx.lineTo(x + s, y + H); ctx.moveTo(x + W - s, y); ctx.lineTo(x + W, y); ctx.lineTo(x + W, y + H); ctx.lineTo(x + W - s, y + H); ctx.stroke(); };
@@ -132,13 +132,13 @@ window.Figures = (() => {
       R.forEach((r, i) => r.forEach((v, j) => { const idx = i * 2 + j; if (done || idx < cell || (idx === cell && f > 0.75)) num(v, pos.C[0] + j * u, pos.C[1] + i * u, idx === cell && !done ? C.accent2 : C.accent); }));
       if (!done) { ctx.strokeStyle = C.accent2; ctx.lineWidth = 1.5; ctx.strokeRect(pos.C[0] + cj * u, pos.C[1] + ci * u, u, u); }
       bracket(...pos.A, 3, 2); bracket(...pos.B, 2, 3); bracket(...pos.C, 2, 2);
-      ctx.fillStyle = C.muted; ctx.font = `${Math.max(o.labels ? 9 : 3, u * 0.5)}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = C.muted; ctx.font = `${Math.max(o.labels ? 9 : 3, u * 0.5)}px "Poppins", sans-serif`;
       ctx.fillText("×", x0 + 3.5 * u, cy); ctx.fillText("=", x0 + 7.5 * u, cy);
       if (o.labels) {
-        ctx.font = `${Math.max(9, u * 0.3)}px "JetBrains Mono", monospace`;
+        ctx.font = `${Math.max(9, u * 0.3)}px "Poppins", sans-serif`;
         ctx.fillText("A", pos.A[0] + 1.5 * u, pos.A[1] - u * 0.45); ctx.fillText("B", pos.B[0] + u, pos.B[1] - u * 0.45); ctx.fillText("A·B", pos.C[0] + u, pos.C[1] - u * 0.45);
         if (!done) { const terms = [0, 1, 2].map(m => `${A[ci][m]}×${B[m][cj]}`).slice(0, Math.min(3, Math.floor(f * 4) + 1));
-          ctx.fillStyle = C.ink; ctx.font = `${Math.max(10, u * 0.34)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = C.ink; ctx.font = `${Math.max(10, u * 0.34)}px "Poppins", sans-serif`;
           ctx.fillText(`c${ci + 1}${cj + 1} = ${terms.join(" + ")}${f > 0.75 ? " = " + R[ci][cj] : ""}`, w / 2, h * 0.86); }
       }
       ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
@@ -185,7 +185,7 @@ window.Figures = (() => {
       const limb = (a, b, c) => { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.stroke(); };
       limb(hip, [px + 6 * sc * step, base - 13 * sc], [px + 9 * sc * step, base]); limb(hip, [px - 6 * sc * step, base - 13 * sc], [px - 9 * sc * step, base]);
       ctx.fillStyle = C.accent; ctx.beginPath(); ctx.roundRect(px - 7 * sc, base - 49 * sc, 15 * sc, 25 * sc, 3 * sc); ctx.fill();
-      ctx.fillStyle = C.card; ctx.font = `700 ${11 * sc}px "Inter Tight", sans-serif`; ctx.textAlign = "center"; ctx.fillText("3", px + 0.5 * sc, base - 32 * sc); ctx.textAlign = "start";
+      ctx.fillStyle = C.card; ctx.font = `700 ${11 * sc}px "Poppins", sans-serif`; ctx.textAlign = "center"; ctx.fillText("3", px + 0.5 * sc, base - 32 * sc); ctx.textAlign = "start";
       dot(ctx, neck[0], neck[1] - 8 * sc, 6.5 * sc, C.ink);
       const shooting = t >= 0.45, hand = shooting ? [px + 10 * sc, base - 66 * sc] : [px + 14 * sc, base - 30 * sc];
       limb([neck[0], neck[1] + 3 * sc], shooting ? [px + 9 * sc, base - 56 * sc] : [px + 10 * sc, base - 38 * sc], hand);
@@ -198,13 +198,13 @@ window.Figures = (() => {
       else { const k = seg(t, 0.55, 0.86), sx = w * 0.4 + 10 * sc, sy = floor - 86 * sc, ex = hx - 1 * sc, ey = rimY + 2 * sc;
         b = k < 1 ? [sx + (ex - sx) * k, sy + (ey - sy) * k - Math.sin(Math.PI * k) * 40 * sc] : [ex, ey + seg(t, 0.86, 1) * (floor - ey - 6 * sc)]; }
       dot(ctx, b[0], b[1], 5.5 * sc, C.accent2);
-      if (t > 0.86 && t < 0.98) { ctx.fillStyle = C.accent2; ctx.font = `700 ${12 * sc}px "Inter Tight", sans-serif`; ctx.fillText("+3", hx - 34 * sc, rimY - 14 * sc); }
+      if (t > 0.86 && t < 0.98) { ctx.fillStyle = C.accent2; ctx.font = `700 ${12 * sc}px "Poppins", sans-serif`; ctx.fillText("+3", hx - 34 * sc, rimY - 14 * sc); }
     },
     reading(ctx, w, h, t, C, o) {
       const L = o.labels || [], cols = [C.accent, C.accent2, C.ink, C.muted], sw = w * 0.07, base = h * 0.88;
       L.forEach((s, i) => { const x = w * 0.08 + i * (sw + 4), hh = h * (0.62 + (i % 2) * 0.12);
         ctx.fillStyle = cols[i % 4]; ctx.fillRect(x, base - hh, sw, hh);
-        ctx.save(); ctx.translate(x + sw / 2, base - 8); ctx.rotate(-Math.PI / 2); ctx.fillStyle = C.card; ctx.font = `600 ${Math.max(9, sw * 0.38)}px "Inter Tight", sans-serif`; ctx.textBaseline = "middle"; ctx.fillText(s, 0, 0); ctx.restore(); });
+        ctx.save(); ctx.translate(x + sw / 2, base - 8); ctx.rotate(-Math.PI / 2); ctx.fillStyle = C.card; ctx.font = `600 ${Math.max(9, sw * 0.38)}px "Poppins", sans-serif`; ctx.textBaseline = "middle"; ctx.fillText(s, 0, 0); ctx.restore(); });
       // livre ouvert dont une page se tourne
       const cx = w * 0.7, top = h * 0.3, pw = w * 0.2, ph = h * 0.48;
       ctx.fillStyle = C.card; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
@@ -232,7 +232,7 @@ window.Figures = (() => {
       const q = k => [(1 - k) ** 2 * A[0] + 2 * (1 - k) * k * K[0] + k * k * B[0], (1 - k) ** 2 * A[1] + 2 * (1 - k) * k * K[1] + k * k * B[1]];
       ctx.setLineDash([6, 6]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(...A); ctx.quadraticCurveTo(...K, ...B); ctx.stroke(); ctx.setLineDash([]);
       dot(ctx, ...A, 6, C.accent); dot(ctx, ...B, 6, C.card, C.accent2); ctx.beginPath(); ctx.arc(...B, 11 + 5 * Math.sin(t * Math.PI * 4), 0, Math.PI * 2); ctx.strokeStyle = C.accent2; ctx.stroke();
-      ctx.font = `600 ${Math.max(11, w / 32)}px "Inter Tight", sans-serif`; ctx.fillStyle = C.ink; ctx.fillText(L[0], A[0] + 12, A[1] + 5); ctx.fillText(L[1], B[0] + 18, B[1] + 5);
+      ctx.font = `600 ${Math.max(11, w / 32)}px "Poppins", sans-serif`; ctx.fillStyle = C.ink; ctx.fillText(L[0], A[0] + 12, A[1] + 5); ctx.fillText(L[1], B[0] + 18, B[1] + 5);
       const k = ease(t), p = q(k), p2 = q(Math.min(1, k + 0.01)), an = Math.atan2(p2[1] - p[1], p2[0] - p[0]), s = Math.max(8, w / 40);
       ctx.save(); ctx.translate(...p); ctx.rotate(an); ctx.fillStyle = C.accent; ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * 0.7, -s * 0.6); ctx.lineTo(-s * 0.3, 0); ctx.lineTo(-s * 0.7, s * 0.6); ctx.closePath(); ctx.fill(); ctx.restore();
     },
@@ -250,6 +250,24 @@ window.Figures = (() => {
       for (let i = 0; i < 5; i++) { const k = (t + i / 5) % 1, x = w * (0.2 + 0.15 * i) + Math.sin(k * Math.PI * 2 + i) * 12, y = h * 0.62 - k * h * 0.5;
         ctx.globalAlpha = Math.sin(Math.PI * k); note(x, y, Math.max(8, h / 14), i % 2 === 0); }
       ctx.globalAlpha = 1;
+    },
+    hotel(ctx, w, h, t, C, o) {
+      /* Une plateforme, trois sites : les chambres s'allument chacune de leur côté, sans se gêner */
+      const pad = Math.max(12, w * 0.06), gap = Math.max(8, w * 0.03), sw = (w - 2 * pad - 2 * gap) / 3;
+      const pw = w * 0.4, ph = h * 0.2, px = (w - pw) / 2, top = pad * 0.6, sy = h * 0.5, sh = h * 0.36;
+      ctx.fillStyle = C.ink; ctx.fillRect(px, top, pw, ph);
+      if (o.labels) { mono(ctx, Math.max(9, w / 40)); ctx.fillStyle = C.card; ctx.textAlign = "center"; ctx.fillText("Plateforme", w / 2, top + ph / 2 + 4); ctx.textAlign = "left"; }
+      ["Cotonou", "Ouidah", "Grand-Popo"].forEach((name, i) => {
+        const sx = pad + i * (sw + gap), cx = sx + sw / 2;
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 1.5; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(w / 2, top + ph); ctx.lineTo(cx, sy); ctx.stroke(); ctx.setLineDash([]);
+        const f = ((t * 2 + i * 0.33) % 1), dx = w / 2 + (cx - w / 2) * f, dy = top + ph + (sy - top - ph) * f; dot(ctx, dx, dy, Math.max(2, w / 120), C.accent2);
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.fillStyle = C.card; ctx.fillRect(sx, sy, sw, sh); ctx.strokeRect(sx, sy, sw, sh);
+        const cols = 3, rows = 2, m = sw * 0.1, cw = (sw - 2 * m - (cols - 1) * m * 0.6) / cols, ch = (sh - 2 * m - m * 0.6) / rows;
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const on = ((t * 3 + (i * 6 + r * 3 + c) * 0.37) % 1) < 0.5; ctx.fillStyle = on ? C.accent2 : C.paper2;
+          ctx.fillRect(sx + m + c * (cw + m * 0.6), sy + m + r * (ch + m * 0.6), cw, ch); }
+        if (o.labels) { mono(ctx, Math.max(8, w / 46)); ctx.fillStyle = C.muted; ctx.textAlign = "center"; ctx.fillText(name, cx, sy + sh + Math.max(11, w / 38)); ctx.textAlign = "left"; }
+      });
     },
     trend(ctx, w, h, t, C) {
       const pad = Math.max(14, w * 0.06), F = frame(ctx, w, h, pad), n = trend.length, bw = (w - 2 * pad) / n * 0.6; axes(ctx, w, h, pad, C);

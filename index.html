@@ -2,86 +2,101 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<title>Marlyse Dogble | Data & digitalisation</title>
-<meta name="description" content="Portfolio de Kafoui Marlyse Thirtsa Dogble, étudiante en Digitalisation & Sciences des données à SCITI (Bénin) : projets, compétences, contact.">
+<title>Marlyse Dogble | Digitalisation & Sciences des données</title>
+<meta name="description" content="Marlyse Dogble, étudiante en 2e année de Bachelor Digitalisation & Sciences des données à SCITI (Bénin). Projets, compétences et stage recherché de mai à mi-août 2027.">
+<link rel="canonical" href="https://thirtsad427-sudo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Marlyse Dogble">
+<meta property="og:title" content="Marlyse Dogble | Les données au service des humains">
+<meta property="og:description" content="Étudiante en Digitalisation & Sciences des données (SCITI, Bénin). Projets, compétences, stage recherché de mai à mi-août 2027.">
+<meta property="og:url" content="https://thirtsad427-sudo.github.io/">
+<meta property="og:image" content="https://thirtsad427-sudo.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marlyse Dogble, les données au service des humains">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme.css">
 <script src="assets/theme-init.js"></script>
 </head>
 <body class="grid-paper bg-paper text-ink font-sans antialiased">
 
-<!-- Écran d'introduction (compte à rebours). Affiché au plus une fois toutes les 12 heures. -->
-<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
-  <video class="intro-video" id="introVideo" muted playsinline preload="auto" hidden></video>
-  <p class="intro-title" id="introTitle"></p>
-  <p class="intro-sub" id="introSub"></p>
-  <p class="intro-timer" id="introTimer" aria-live="off">00:10</p>
-  <canvas id="introPulse" class="intro-pulse" aria-hidden="true"></canvas>
+<!-- Intro de 2 secondes : deux axes, un point ocre monte, y = solution(x), puis le nom -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introName">
+  <canvas id="introCanvas" class="intro-canvas" aria-hidden="true"></canvas>
+  <p class="intro-formula" id="introFormula"></p>
   <p class="intro-name" id="introName"></p>
-  <div class="intro-actions">
-    <button type="button" class="intro-btn" id="introSound" aria-pressed="false"></button>
-  </div>
+  <button type="button" class="intro-skip" id="introSkip"></button>
 </div>
 
 <a class="skip" href="#main" data-t="ui.skip"></a>
 
-<header class="site-header sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
+<header class="site-header sticky top-0 z-20 glass">
   <div class="wrap flex items-center gap-3 py-3">
-    <a href="#top" class="flex items-center gap-3 no-underline text-ink mr-auto">
-      <span class="logo" aria-hidden="true"></span>
-      <span class="font-semibold tracking-tight text-lg" id="brandName"></span>
-      <span class="hidden xl:inline font-mono text-xs text-muted" data-t="ui.tagline"></span>
+    <a href="#top" class="brand mr-auto" id="brandLink">
+      <img class="logo" src="assets/favicon.svg" alt="" width="36" height="36">
+      <span class="brand-name" id="brandName"></span>
     </a>
-    <nav class="hidden lg:flex gap-5 text-sm" id="nav" aria-label="Sections"></nav>
-    <button type="button" class="icon-btn font-mono text-xs" id="langBtn"><span id="langCode"></span></button>
+    <nav class="hidden lg:flex gap-4 xl:gap-5 text-sm" id="nav" aria-label="Sections"></nav>
+    <button type="button" class="icon-btn text-xs" id="langBtn"><span id="langCode"></span></button>
     <button type="button" class="icon-btn" id="themeBtn">
       <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </button>
-    <a href="#contact" class="btn btn-ink hidden sm:inline-flex" data-t="ui.contactCta"></a>
+    <a href="#contact" class="btn btn-ocre hidden 2xl:inline-flex" data-t="ui.contactCta"></a>
   </div>
 </header>
 
-<!-- Menu flottant (téléphone et tablette) -->
+<!-- Menu déroulant (téléphone et tablette) -->
 <div class="fab lg:hidden">
-  <nav id="fabPanel" class="fab-panel" aria-label="Sections" hidden><ul id="fabList"></ul></nav>
+  <nav id="fabPanel" class="fab-panel glass" aria-label="Sections" hidden><ul id="fabList"></ul></nav>
   <button type="button" class="fab-btn" id="fabBtn" aria-expanded="false" aria-controls="fabPanel">
     <svg class="fab-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <svg class="fab-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span class="fab-tip" id="fabTip" aria-hidden="true"></span>
   </button>
 </div>
 
+<a href="#top" class="to-top no-print" id="toTop" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
 <main id="main">
-  <section id="top" class="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 lg:gap-14 items-center pt-10 pb-16 lg:pt-14 lg:pb-24">
-    <div>
-      <p class="text-xl sm:text-2xl font-semibold tracking-tight mb-4"><span data-t="ui.hello"></span> <span class="text-accent" id="heroName"></span></p>
-      <h1 class="text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-bold tracking-[-0.035em] mb-7" id="headline"></h1>
-      <p class="text-xl leading-relaxed max-w-[34rem] mb-3" data-t="hero.lead"></p>
-      <p class="text-muted leading-relaxed max-w-[36rem] mb-8" data-t="hero.sub"></p>
-      <div class="flex flex-wrap gap-3 mb-6">
-        <a href="#projets" class="btn btn-ink" data-t="hero.ctaProjects"></a>
-        <a class="btn" id="cvBtn" download></a>
-        <a class="btn" id="liBtn" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+  <section id="top" class="wrap hero">
+    <div class="hero-main">
+      <h1 class="hero-title" id="headline"></h1>
+      <div class="name-block spot">
+        <p class="name-big" id="heroName"></p>
+        <p class="name-role" data-t="hero.role"></p>
+        <p class="typed" id="typed"><span class="sr-only" id="typedFull"></span><span class="typed-ghost" id="typedGhost" aria-hidden="true"></span><span class="typed-live" id="typedLive" aria-hidden="true"></span></p>
+        <span class="ocre-bar" aria-hidden="true"></span>
       </div>
-      <ul class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-sm" id="heroLinks"></ul>
-      <dl class="grid grid-cols-3 border-t border-line mt-10" id="facts"></dl>
+      <p class="hero-sub" data-t="hero.sub"></p>
+      <div class="flex flex-wrap gap-3 mb-6">
+        <a href="#projets" class="btn btn-ocre magnetic" data-t="hero.ctaProjects"></a>
+        <a href="#contact" class="btn btn-ink magnetic" data-t="hero.ctaContact"></a>
+        <a class="btn" id="cvBtn" download hidden></a>
+      </div>
+      <div class="social-wrap" id="heroSocial"></div>
+      <ul class="pills" id="facts"></ul>
     </div>
 
     <figure class="fig-card no-print" id="figure">
       <div class="flex items-baseline gap-3 px-5 py-4 border-b border-line">
-        <span class="font-mono text-sm text-accent" id="figNum"></span>
+        <span class="text-sm text-accent font-semibold" id="figNum"></span>
         <span class="font-semibold" id="figTitle"></span>
       </div>
       <canvas id="figCanvas" class="block w-full aspect-[4/3]" role="img"></canvas>
       <div class="progress" aria-hidden="true"><span id="figProgress"></span></div>
       <div class="thumbs" id="figThumbs"></div>
-      <figcaption class="flex items-center justify-between gap-3 px-5 py-3 border-t border-line font-mono text-xs text-muted">
+      <figcaption class="flex items-center justify-between gap-3 px-5 py-3 border-t border-line text-xs text-muted">
         <span id="figCaption" aria-live="polite"></span>
         <button type="button" class="icon-btn shrink-0" id="figPause"></button>
       </figcaption>
@@ -89,105 +104,125 @@
   </section>
 
   <section id="projets" class="section">
-    <div class="wrap">
-      <h2 class="h2" data-t="ui.nav.0.1"></h2>
-      <p class="text-muted max-w-2xl mb-8" data-t="projectsIntro"></p>
+    <div class="wrap reveal">
+      <p class="kicker" data-t="projects.kicker"></p>
+      <h2 class="h2" data-t="projects.title"></h2>
+      <p class="lead" data-t="projects.intro"></p>
       <div class="flex flex-wrap gap-2 mb-8 no-print" id="filters" role="group"></div>
       <div class="grid md:grid-cols-2 gap-6" id="projectList"></div>
     </div>
   </section>
 
-  <section id="competences" class="section">
-    <div class="wrap">
-      <h2 class="h2" data-t="ui.nav.1.1"></h2>
-      <p class="text-muted max-w-2xl mb-6" data-t="skillsIntro"></p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted mb-8" id="legend"></ul>
-      <div class="grid md:grid-cols-2 gap-6" id="skills"></div>
+  <section id="competences" class="section skills-section">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="wrap reveal">
+      <p class="kicker" data-t="skills.kicker"></p>
+      <h2 class="h2" data-t="skills.title"></h2>
+      <p class="lead" data-t="ui.skillsHint"></p>
+      <div class="grid md:grid-cols-2 gap-5 items-start" id="skills"></div>
+    </div>
+  </section>
+
+  <section id="mondes" class="section">
+    <div class="wrap reveal">
+      <p class="kicker" data-t="worlds.kicker"></p>
+      <h2 class="h2" data-t="worlds.title"></h2>
+      <div class="worlds" id="worlds">
+        <svg class="thread" id="thread" aria-hidden="true"></svg>
+        <ul class="worlds-list" id="worldList"></ul>
+        <div class="worlds-core" id="worldCore"><span data-t="worlds.center"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode" class="section method-section spot">
+    <div class="wrap reveal">
+      <p class="kicker" data-t="method.kicker"></p>
+      <h2 class="h2" data-t="method.title"></h2>
+      <ol class="steps-row" id="methodSteps"></ol>
+      <blockquote class="quote" id="methodQuote"></blockquote>
     </div>
   </section>
 
   <section id="apropos" class="section">
-    <div class="wrap grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-12">
-      <div>
-        <h2 class="h2" data-t="about.maskTitle"></h2>
-        <div class="mask-stage">
-          <button type="button" class="mask-btn" id="maskBtn" aria-expanded="false" aria-controls="maskText">
-            <svg class="mask-svg" viewBox="0 0 200 90" aria-hidden="true">
-              <path d="M8 30 C 30 8, 80 12, 100 26 C 120 12, 170 8, 192 30 C 196 58, 170 82, 136 78 C 118 76, 108 62, 100 52 C 92 62, 82 76, 64 78 C 30 82, 4 58, 8 30 Z" class="mask-face"/>
-              <ellipse cx="58" cy="44" rx="22" ry="13" class="mask-eye"/>
-              <ellipse cx="142" cy="44" rx="22" ry="13" class="mask-eye"/>
-              <path d="M6 32 C -6 30, -12 40, -16 52 M194 32 C 206 30, 212 40, 216 52" class="mask-tie"/>
-            </svg>
-            <span class="mask-label" id="maskLabel"></span>
-          </button>
-          <div class="mask-text masked" id="maskText"></div>
-          <p class="font-mono text-xs text-muted mt-3" data-t="about.maskHint" id="maskHint"></p>
-        </div>
-        <h3 class="h3 mt-10" data-t="about.pathTitle"></h3>
-        <ol class="path" id="path"></ol>
+    <div class="wrap reveal">
+      <p class="kicker" data-t="about.kicker"></p>
+      <h2 class="h2" data-t="about.title"></h2>
+      <div class="about-block spot" id="aboutBlock"></div>
+      <div class="ocre-rule" aria-hidden="true"></div>
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 mb-14">
+        <div><h3 class="h3" data-t="about.motiveTitle"></h3><ul class="plain" id="motive"></ul></div>
+        <div><h3 class="h3" data-t="about.seekTitle"></h3><p class="text-muted leading-relaxed" data-t="about.seek"></p></div>
       </div>
-      <div class="space-y-10">
-        <div><h3 class="h3" data-t="about.valuesTitle"></h3><dl class="kv" id="values"></dl></div>
-        <div><h3 class="h3" data-t="about.educationTitle"></h3><dl class="kv" id="education"></dl></div>
-        <div><h3 class="h3" data-t="about.certTitle"></h3><ul class="list" id="certs"></ul></div>
+
+      <div class="mask-grid">
+        <div>
+          <h3 class="h3 text-2xl" data-t="about.maskTitle"></h3>
+          <div class="mask-stage">
+            <button type="button" class="mask-btn" id="maskBtn" aria-expanded="false" aria-controls="maskText">
+              <svg class="mask-svg" viewBox="0 0 200 90" aria-hidden="true">
+                <path d="M8 30 C 30 8, 80 12, 100 26 C 120 12, 170 8, 192 30 C 196 58, 170 82, 136 78 C 118 76, 108 62, 100 52 C 92 62, 82 76, 64 78 C 30 82, 4 58, 8 30 Z" class="mask-face"/>
+                <ellipse cx="58" cy="44" rx="22" ry="13" class="mask-eye"/>
+                <ellipse cx="142" cy="44" rx="22" ry="13" class="mask-eye"/>
+                <path d="M6 32 C -6 30, -12 40, -16 52 M194 32 C 206 30, 212 40, 216 52" class="mask-tie"/>
+              </svg>
+              <span class="mask-label" id="maskLabel"></span>
+            </button>
+            <div class="mask-text masked" id="maskText"></div>
+            <p class="text-xs text-muted mt-3" data-t="about.maskHint" id="maskHint"></p>
+          </div>
+        </div>
+        <div class="space-y-10">
+          <div><h3 class="h3" data-t="about.educationTitle"></h3><dl class="kv" id="education"></dl></div>
+          <div><h3 class="h3" data-t="about.certTitle"></h3><ul class="plain" id="certs"></ul></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="audela" class="section overflow-x-clip">
-    <div class="wrap grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-12 items-center">
+    <div class="wrap grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-12 items-center reveal">
       <div>
         <h2 class="h2" data-t="beyond.title"></h2>
-        <p class="text-xl leading-relaxed text-muted mb-8" data-t="beyond.intro"></p>
+        <p class="lead" data-t="beyond.intro"></p>
         <div class="flex items-center gap-3 no-print">
           <button type="button" class="icon-btn" id="deckPrev">←</button>
-          <span class="font-mono text-sm min-w-14 text-center" id="deckCount" aria-live="polite"></span>
+          <span class="text-sm min-w-14 text-center" id="deckCount" aria-live="polite"></span>
           <button type="button" class="icon-btn" id="deckNext">→</button>
         </div>
-        <p class="font-mono text-xs text-muted mt-4 no-print" data-t="beyond.hint"></p>
+        <p class="text-xs text-muted mt-4 no-print" data-t="beyond.hint"></p>
       </div>
       <div class="deck" id="deck"></div>
     </div>
   </section>
 
-  <section id="pourquoi" class="section">
-    <div class="wrap">
-      <div class="why-head">
-        <h2 class="h2 why-title" data-t="why.title"></h2>
-      </div>
-      <p class="text-xl leading-relaxed max-w-2xl mb-10" data-t="why.summary"></p>
-      <div class="why-wrap">
-        <ul class="why-list" id="whyList"></ul>
-        <div class="lens no-print" id="lens" aria-hidden="true">
-          <div class="lens-glass"><span id="lensText"></span></div>
-          <span class="lens-handle"></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section">
-    <div class="wrap">
-      <h2 class="h2" data-t="contact.title"></h2>
-      <p class="text-xl leading-relaxed max-w-2xl mb-8" data-t="contact.text"></p>
-      <div class="flex flex-wrap items-center gap-3 mb-10">
-        <a class="btn btn-ink" id="mailBtn" data-t="ui.write"></a>
+  <section id="contact" class="section contact-section">
+    <div class="wrap reveal">
+      <p class="kicker" data-t="contact.kicker"></p>
+      <h2 class="h2 h2-xl" data-t="contact.title"></h2>
+      <p class="lead" data-t="contact.text"></p>
+      <div class="flex flex-wrap items-center gap-3 mb-8">
+        <a class="btn btn-ocre" id="mailBtn" data-t="ui.write"></a>
         <button type="button" class="btn no-print" id="copyBtn" data-t="ui.copy"></button>
-        <span class="font-mono text-sm text-muted" id="copyMsg" aria-live="polite"></span>
+        <span class="text-sm text-muted" id="copyMsg" aria-live="polite"></span>
       </div>
-      <div class="grid md:grid-cols-2 gap-x-12 gap-y-10">
-        <div><h3 class="h3" data-t="contact.reachTitle"></h3><ul class="contact-list" id="reachList"></ul></div>
-        <div><h3 class="h3" data-t="contact.followTitle"></h3><ul class="contact-list" id="followList"></ul></div>
+      <p class="mail-line" id="mailLine"></p>
+      <div class="social-wrap social-lg" id="contactSocial"></div>
+      <div class="online-block spot">
+        <p class="online-title" data-t="contact.onlineTitle"></p>
+        <p class="online-url" id="onlineUrl"></p>
+        <span class="ocre-bar" aria-hidden="true"></span>
       </div>
       <p class="mt-8 flex items-center gap-3 text-muted" id="locationLine"></p>
     </div>
+    <p class="thanks" data-t="contact.thanks"></p>
   </section>
 </main>
 
 <footer class="border-t border-line pb-24 lg:pb-0">
   <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-6 text-sm text-muted">
     <span id="copyright"></span>
-    <a href="legal.html" class="text-muted" data-t="ui.legal"></a>
+    <a href="legal.html" data-t="ui.legal"></a>
     <span data-t="ui.noCookies"></span>
     <button type="button" class="underline no-print" id="printBtn" data-t="ui.print"></button>
   </div>

@@ -7,31 +7,38 @@
 window.PORTFOLIO = {
   name: "Kafoui Marlyse Thirtsa Dogble",  // nom complet : bas de page, mentions légales
   shortName: "Marlyse Dogble",            // nom affiché dans la barre de navigation
-  initials: "TD",
+  initials: "MD",
   email: "marlysedogble@gmail.com",
   location: { fr: "Calavi, Bénin", en: "Calavi, Benin" },
-  cv: "assets/cv/CV-Dogble.pdf",          // laisser "" pour masquer le bouton
+  cv: "",                                  // ex. "assets/cv/CV-Dogble.pdf" ; vide = bouton masqué (le CV actuel contient un numéro de téléphone)
   linkedin: "https://www.linkedin.com/in/thirtsa-dogble-9aab87394",
-  github: "",                              // ex. "https://github.com/pseudo" ; vide = masqué
-  instagram: "",                           // ex. "https://www.instagram.com/pseudo" ; vide = masqué
-  whatsapp: "+229 01 61 33 97 75",         // numéro affiché ; vide = masqué (le numéro devient public)
+  github: "https://github.com/thirtsad427-sudo",   // vide = icône masquée
+  instagram: "https://www.instagram.com/thirtsa_dmk/",   // vide = icône masquée
+  url: "https://thirtsad427-sudo.github.io/",      // adresse du site : sert au référencement (Open Graph, sitemap)
 
   // Page légale : à remplir selon l'hébergeur choisi (voir README)
-  host: { name: "", address: "", url: "" },
-  updated: "2026-12-04",
+  host: { name: "GitHub, Inc. (GitHub Pages)", address: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA", url: "https://pages.github.com" },
+  updated: "2026-12-24",
 
   ui: {
     nav: [
+      ["top", { fr: "Accueil", en: "Home" }],
       ["projets", { fr: "Projets", en: "Projects" }],
       ["competences", { fr: "Compétences", en: "Skills" }],
+      ["mondes", { fr: "Cinq mondes", en: "Five worlds" }],
+      ["methode", { fr: "Méthode", en: "Method" }],
       ["apropos", { fr: "À propos", en: "About" }],
-      ["audela", { fr: "Au-delà des cours", en: "Beyond school" }],
-      ["pourquoi", { fr: "Pourquoi moi", en: "Why me" }],
+      ["audela", { fr: "Au-delà", en: "Beyond" }],
       ["contact", { fr: "Contact", en: "Contact" }]
     ],
-    tagline: { fr: "data & digitalisation", en: "data & digitalisation" },
-    hello: { fr: "Bonjour, je suis", en: "Hi, I'm" },
+    tagline: { fr: "Digitalisation & Sciences des données", en: "Digitalisation & Data Science" },
     contactCta: { fr: "Me contacter", en: "Contact me" },
+    top: { fr: "Retour en haut", en: "Back to top" },
+    skillsHint: { fr: "Touchez une carte pour voir le détail et le niveau.", en: "Select a card to see the detail and the level." },
+    mondes: { fr: "Solutions utiles", en: "Useful solutions" },
+    logoLabel: { fr: "Marlyse Dogble, retour à l'accueil", en: "Marlyse Dogble, back to top" },
+    social: { fr: "Mes liens", en: "My links" },
+    linkOpens: { fr: "ouvre un nouvel onglet", en: "opens in a new tab" },
     skip: { fr: "Aller au contenu", en: "Skip to content" },
     langSwitch: { fr: "Read in English", en: "Lire en français" },
     themeDark: { fr: "Passer au thème sombre", en: "Switch to dark theme" },
@@ -42,7 +49,6 @@ window.PORTFOLIO = {
     menu: { fr: "Menu", en: "Menu" },
     closeMenu: { fr: "Fermer le menu", en: "Close menu" },
     print: { fr: "Version imprimable (PDF)", en: "Printable version (PDF)" },
-    soon: { fr: "Lien à venir", en: "Link coming soon" },
     next: { fr: "Carte suivante", en: "Next card" },
     prev: { fr: "Carte précédente", en: "Previous card" },
     role: { fr: "Mon rôle", en: "My role" },
@@ -64,40 +70,44 @@ window.PORTFOLIO = {
     back: { fr: "Retour au portfolio", en: "Back to portfolio" }
   },
 
+  /* Référencement : description affichée par les moteurs de recherche */
+  seo: {
+    description: {
+      fr: "Marlyse Dogble, étudiante en 2e année de Bachelor Digitalisation & Sciences des données à SCITI (Bénin). Projets, compétences et stage recherché de mai à mi-août 2027.",
+      en: "Marlyse Dogble, second-year Digitalisation & Data Science Bachelor student at SCITI (Benin). Projects, skills and an internship sought from May to mid-August 2027."
+    }
+  },
+
   hero: {
-    headline: { fr: ["Des données claires pour des ", "décisions justes", "."], en: ["Clear data for ", "sound decisions", "."] },
-    lead: {
-      fr: "J'analyse les données et les processus pour aider les organisations à décider et à se digitaliser.",
-      en: "I analyse data and business processes to help organisations make decisions and go digital."
+    headline: { fr: "Les données au service des humains.", en: "Data in the service of people." },
+    role: { fr: "Bachelor Digitalisation & Sciences des données · SCITI · 2e année", en: "Bachelor in Digitalisation & Data Science · SCITI · Year 2" },
+    /* Cette phrase s'écrit lettre par lettre à l'accueil (désactivé si le visiteur demande moins d'animations) */
+    typed: {
+      fr: "Étudiante en Digitalisation & Sciences des données. J'aime aider les gens à résoudre leurs problèmes grâce au numérique.",
+      en: "Student in Digitalisation & Data Science. I like helping people solve their problems through digital tools."
     },
     sub: {
-      fr: "Étudiante en 2e année de Bachelor Digitalisation & Sciences des données à SCITI (Bénin). Je cherche un stage de mai à mi-août 2027 et je rejoins volontiers des projets, entre étudiants ou avec des professionnels.",
-      en: "Second-year Digitalisation & Data Science student at SCITI (Benin). I am looking for an internship from May to mid-August 2027, and I am happy to join projects with students or professionals."
+      fr: "Je cherche un stage en analyse de données ou en transformation digitale, de mai à mi-août 2027, et je rejoins volontiers des projets entre étudiants ou avec des professionnels.",
+      en: "I am looking for an internship in data analysis or digital transformation, from May to mid-August 2027, and I am happy to join projects with students or professionals."
     },
-    ctaProjects: { fr: "Découvrir mes projets", en: "See my projects" },
+    ctaProjects: { fr: "Voir mes projets", en: "See my projects" },
+    ctaContact: { fr: "Me contacter", en: "Contact me" },
     ctaCv: { fr: "Télécharger mon CV (PDF)", en: "Download my CV (PDF, French)" },
     facts: [
-      [{ fr: "2e année", en: "Year 2" }, { fr: "Bachelor Digitalisation & Sciences des données, SCITI", en: "Digitalisation & Data Science Bachelor, SCITI" }],
+      [{ fr: "Mai – août 2027", en: "May – Aug 2027" }, { fr: "Stage recherché", en: "Internship sought" }],
       ["C1", { fr: "Anglais, EF SET 61/100", en: "English, EF SET 61/100" }],
-      [{ fr: "Stage", en: "Internship" }, { fr: "Mai à mi-août 2027", en: "May to mid-August 2027" }]
+      ["Calavi", { fr: "Bénin", en: "Benin" }]
     ]
   },
 
-  /* Écran d'introduction : compte à rebours avant l'ouverture du site.
-     Il s'affiche au plus une fois toutes les 12 heures, et jamais si le visiteur a demandé moins d'animations. */
+  /* Écran d'introduction : 2 secondes, une fois par visite (jamais si le visiteur demande moins d'animations). */
   intro: {
     enabled: true,
-    seconds: 10,
-    // Pour remplacer le compte à rebours par une vidéo : déposer le fichier dans assets/ et indiquer son nom,
-    // par exemple "assets/intro.mp4" (format MP4, moins de 5 Mo). Laisser "" pour garder le compte à rebours.
-    video: "",
-    title: { fr: "Êtes-vous prêt ?", en: "Are you ready?" },
-    sub: { fr: "Le portfolio s'ouvre dans", en: "The portfolio opens in" },
-    soundOn: { fr: "Activer le son", en: "Turn sound on" },
-    soundOff: { fr: "Couper le son", en: "Mute" }
+    formula: "y = solution(x)",
+    skip: { fr: "Passer", en: "Skip" }
   },
 
-  /* Animation d'accueil : sept figures (le dessin est dans assets/figure.js) */
+  /* Animation d'accueil : huit figures (le dessin est dans assets/figure.js) */
   figures: [
     { id: "regression", year: "1805", name: { fr: "moindres carrés", en: "least squares" }, title: { fr: "Régression linéaire", en: "Linear regression" },
       caption: { fr: "Trouver la droite qui résume une tendance", en: "Finding the line that sums up a trend" } },
@@ -118,18 +128,23 @@ window.PORTFOLIO = {
       tokens: { fr: ["les", "données", "guident", "chaque", "décision"], en: ["data", "guides", "every", "good", "decision"] } }
   ],
 
-  projectsIntro: {
-    fr: "Chaque projet part d'une question métier. Les projets en préparation sont ceux que je construis pour compléter mon profil.",
-    en: "Each project starts from a business question. Projects in progress are the ones I am building next."
+  projects: {
+    kicker: { fr: "Projets", en: "Projects" },
+    title: { fr: "Des problèmes concrets, des solutions utiles.", en: "Real problems, useful solutions." },
+    intro: {
+      fr: "Chaque projet part d'un problème, propose une solution et mesure son impact. Les projets en préparation sont ceux que je construis ensuite.",
+      en: "Each project starts from a problem, proposes a solution and measures its impact. Projects in progress are the ones I am building next."
+    }
   },
   categories: {
     analytics: { fr: "Analyse de données", en: "Data analysis" },
     process: { fr: "Processus et digitalisation", en: "Process and digitalisation" },
-    ml: { fr: "Machine learning", en: "Machine learning" },
-    genai: { fr: "IA générative et automatisation", en: "Generative AI and automation" },
+    dev: { fr: "Développement logiciel", en: "Software development" },
+    genai: { fr: "IA générative", en: "Generative AI" },
     optim: { fr: "Optimisation et mathématiques", en: "Optimisation and maths" }
   },
-  projects: [
+  /* Ordre d'affichage : les projets réalisés d'abord. `hidden: true` garde une place sans rien afficher. */
+  projectList: [
     {
       category: "analytics", status: "done", figure: "trend",
       title: { fr: "Analyse des tendances clients", en: "Customer trend analysis" },
@@ -143,31 +158,23 @@ window.PORTFOLIO = {
     {
       category: "process", status: "done", figure: "bpmn",
       title: { fr: "Modélisation des processus métiers", en: "Business process modelling" },
-      context: { fr: "Projet collectif, SCITI", en: "Team project, SCITI" },
-      problem: { fr: "Comment circule l'information entre les équipes métier, et où se situent les contraintes ?", en: "How does information flow between business teams, and where are the constraints?" },
-      solution: { fr: "Cartographie des flux d'information, modélisation des tâches des équipes et analyse métier dans Camunda Modeler.", en: "Mapped information flows, modelled team tasks and ran a business analysis in Camunda Modeler." },
-      impact: { fr: "Carte de modélisation BPMN et rapport d'analyse critique.", en: "BPMN process map and a critical analysis report." },
+      context: { fr: "Projet collectif réalisé avec une entreprise, SCITI", en: "Team project carried out with a company, SCITI" },
+      problem: { fr: "Comment circule l'information dans l'entreprise, et où se situent les goulots d'étranglement ?", en: "How does information flow inside the company, and where are the bottlenecks?" },
+      role: { fr: "Chargée de la modélisation : écouter l'entreprise décrire son activité lors de l'entretien, trier et traiter l'information recueillie, puis la transformer en processus.", en: "In charge of the modelling: listening as the company described its activity during the interview, sorting and processing what was collected, then turning it into processes." },
+      solution: { fr: "Cartographie des flux d'information et modélisation des processus dans Camunda Modeler, pour identifier les goulots d'étranglement.", en: "Mapped information flows and modelled the processes in Camunda Modeler to identify bottlenecks." },
+      impact: { fr: "Carte de modélisation BPMN et rapport d'analyse critique, présentés à l'entreprise.", en: "BPMN process map and a critical analysis report, presented to the company." },
       stack: ["BPMN 2.0", "Camunda Modeler", { fr: "Analyse métier", en: "Business analysis" }],
       demo: "", repo: ""
     },
     {
-      category: "optim", status: "planned", figure: "simplex",
-      title: { fr: "Maximiser un profit sous contraintes", en: "Maximising profit under constraints" },
-      context: { fr: "Projet personnel, à partir du cours d'optimisation linéaire", en: "Personal project, building on my linear optimisation course" },
-      problem: { fr: "Avec des ressources limitées (heures machine, matière, budget), quelle production rapporte le plus ?", en: "With limited resources (machine hours, materials, budget), which production plan earns the most?" },
-      solution: { fr: "Traduire le problème en modèle linéaire (variables, objectif, contraintes), le résoudre avec l'algorithme du simplexe, puis lire le dual : il donne la valeur de chaque ressource et montre laquelle vaut la peine d'être augmentée.", en: "Turn the problem into a linear model (variables, objective, constraints), solve it with the simplex algorithm, then read the dual: it prices each resource and shows which one is worth increasing." },
-      impact: { fr: "Objectif : un notebook Python qui part d'un cas réel, avec le raisonnement à la main et la vérification par un solveur.", en: "Goal: a Python notebook built on a real case, with the reasoning by hand and a solver check." },
-      stack: ["Python", "SciPy", { fr: "Simplexe", en: "Simplex" }, { fr: "Dualité", en: "Duality" }],
-      demo: "", repo: ""
-    },
-    {
-      category: "ml", status: "planned", figure: "tree",
-      title: { fr: "Prédire le départ de clients", en: "Predicting customer churn" },
-      context: { fr: "Projet personnel", en: "Personal project" },
-      problem: { fr: "Quels clients risquent de partir, et sur lesquels agir en priorité ?", en: "Which customers are likely to leave, and who should be contacted first?" },
-      solution: { fr: "Nettoyage de données imparfaites, modèles de classification comparés, interface de démonstration.", en: "Cleaning imperfect data, comparing classification models, building a demo interface." },
-      impact: { fr: "Objectif : publier le code, les métriques mesurées (F1, AUC) et une démo en ligne.", en: "Goal: publish the code, measured metrics (F1, AUC) and a live demo." },
-      stack: ["Python", "pandas", "scikit-learn", "Streamlit"],
+      category: "dev", status: "done", figure: "hotel",
+      title: { fr: "Gestion hôtelière multi-sites", en: "Multi-site hotel management" },
+      context: { fr: "Projet fil rouge en Java, SCITI", en: "Java running project, SCITI" },
+      problem: { fr: "Un hôtel présent à Cotonou, Ouidah et Grand-Popo doit être géré depuis une seule plateforme, sans que la gestion d'un site vienne perturber celle d'un autre (problèmes de concurrence).", en: "A hotel with sites in Cotonou, Ouidah and Grand-Popo must be run from one platform, without the management of one site interfering with another (concurrency issues)." },
+      role: { fr: "Conception et programmation en Java : une usine de chambres (Factory), le calcul du prix selon les options comme la suite ou le jacuzzi (Strategy), la notification des réservations (Observer).", en: "Design and Java programming: a room factory (Factory), pricing by option such as suite or jacuzzi (Strategy), booking notifications (Observer)." },
+      solution: { fr: "Programmation orientée objet : des chambres ajoutées aux hôtels, liées à des réservations, elles-mêmes liées aux clients, comme dans la vraie vie. Plusieurs design patterns, gestion de la concurrence et tests unitaires.", en: "Object-oriented design: rooms added to hotels, linked to bookings, themselves linked to customers, as in real life. Several design patterns, concurrency handling and unit tests." },
+      impact: { fr: "Un système de gestion hôtelière validé à l'école, avec des tests unitaires qui passent. Le développement piloté par les tests (TDD) n'a pas été suivi tout au long du projet : c'est ce que je ferais dès le départ la prochaine fois.", en: "A hotel management system validated at school, with passing unit tests. Test-driven development (TDD) was not followed throughout: it is what I would do from day one next time." },
+      stack: ["Java", { fr: "Programmation orientée objet", en: "Object-oriented programming" }, "Design patterns", { fr: "Concurrence", en: "Concurrency" }, { fr: "Tests unitaires", en: "Unit tests" }],
       demo: "", repo: ""
     },
     {
@@ -179,34 +186,72 @@ window.PORTFOLIO = {
       impact: { fr: "Objectif : une démo qui cite toujours ses sources, et un README qui explique les limites.", en: "Goal: a demo that always cites its sources, and a README that states the limits." },
       stack: ["Python", { fr: "API de LLM", en: "LLM API" }, "ChromaDB"],
       demo: "", repo: ""
-    }
+    },
+    {
+      category: "optim", status: "planned", figure: "simplex",
+      title: { fr: "Maximiser un profit sous contraintes", en: "Maximising profit under constraints" },
+      context: { fr: "Projet personnel, à partir du cours d'optimisation linéaire", en: "Personal project, building on my linear optimisation course" },
+      problem: { fr: "Avec des ressources limitées (heures machine, matière, budget), quelle production rapporte le plus ?", en: "With limited resources (machine hours, materials, budget), which production plan earns the most?" },
+      solution: { fr: "Traduire le problème en modèle linéaire, le résoudre avec l'algorithme du simplexe, puis lire le dual : il donne la valeur de chaque ressource.", en: "Turn the problem into a linear model, solve it with the simplex algorithm, then read the dual: it prices each resource." },
+      impact: { fr: "Objectif : un notebook Python qui part d'un cas réel, avec le raisonnement à la main et la vérification par un solveur.", en: "Goal: a Python notebook built on a real case, with the reasoning by hand and a solver check." },
+      stack: ["Python", "SciPy", { fr: "Simplexe", en: "Simplex" }, { fr: "Dualité", en: "Duality" }],
+      demo: "", repo: ""
+    },
+    /* Places réservées, non affichées tant que `hidden` est vrai : retirez la ligne `hidden: true` et remplissez les champs. */
+    { hidden: true, category: "dev", status: "planned", figure: "tree", title: { fr: "Plateforme étudiante", en: "Student platform" }, context: "", problem: "", solution: "", impact: "", stack: [], demo: "", repo: "" },
+    { hidden: true, category: "process", status: "planned", figure: "bpmn", title: { fr: "Site d'entreprise", en: "Company website" }, context: "", problem: "", solution: "", impact: "", stack: [], demo: "", repo: "" }
   ],
 
-  skillsIntro: {
-    fr: "Le niveau indique où la compétence a été mise en œuvre.",
-    en: "The level shows where each skill has been put to use."
+  skills: {
+    kicker: { fr: "Compétences", en: "Skills" },
+    title: { fr: "Ce que j'apprends et pratique.", en: "What I learn and practise." },
+    cards: [
+      { title: { fr: "Programmation", en: "Programming" }, blurb: { fr: "Écrire du code clair qui fait le travail.", en: "Writing clear code that gets the job done." },
+        levels: { 3: ["Python", "Java"], 1: ["React", "Flutter"] } },
+      { title: { fr: "Statistiques", en: "Statistics" }, blurb: { fr: "Comprendre ce que disent les chiffres.", en: "Understanding what the numbers say." },
+        levels: { 3: ["R"], 2: [{ fr: "Probabilités et statistiques", en: "Probability and statistics" }, { fr: "Tests d'hypothèses", en: "Hypothesis testing" }, { fr: "Algèbre linéaire", en: "Linear algebra" }, { fr: "Optimisation linéaire", en: "Linear optimisation" }] } },
+      { title: { fr: "Analyse de données", en: "Data analysis" }, blurb: { fr: "Collecter, nettoyer et traiter.", en: "Collecting, cleaning and processing." },
+        levels: { 3: [{ fr: "KPI et tableaux de bord", en: "KPIs and dashboards" }], 2: ["pandas", "NumPy", "Excel", "Machine learning"] } },
+      { title: { fr: "Bases de données", en: "Databases" }, blurb: { fr: "Structurer et retrouver l'information.", en: "Structuring and retrieving information." },
+        levels: { 2: ["SQL", "UML", "MERISE"] } },
+      { title: { fr: "Processus métiers", en: "Business processes" }, blurb: { fr: "Modéliser comment le travail circule.", en: "Modelling how work flows." },
+        levels: { 3: [{ fr: "BPMN et Camunda Modeler", en: "BPMN and Camunda Modeler" }, { fr: "Analyse métier", en: "Business analysis" }], 2: [{ fr: "Conduite du changement", en: "Change management" }] } },
+      { title: { fr: "Projets numériques", en: "Digital projects" }, blurb: { fr: "Planifier, suivre et livrer.", en: "Planning, tracking and delivering." },
+        levels: { 3: ["Notion", "Canva"], 2: [{ fr: "Gestion de projet", en: "Project management" }, "RACI", { fr: "Méthodes agiles", en: "Agile methods" }, "Figma"] } }
+    ]
   },
   levels: {
     3: { fr: "Appliqué en projet", en: "Applied in a project" },
-    2: { fr: "Étudié en cours ou certifié", en: "Studied or certified" },
+    2: { fr: "Étudié", en: "Studied" },
     1: { fr: "En apprentissage", en: "Learning" }
   },
-  skills: [
-    { domain: { fr: "Mathématiques et optimisation", en: "Maths and optimisation" }, items: [
-      [{ fr: "Optimisation linéaire : modélisation, simplexe, dualité", en: "Linear optimisation: modelling, simplex, duality" }, 2],
-      [{ fr: "Algèbre linéaire, calcul matriciel", en: "Linear algebra, matrices" }, 2],
-      [{ fr: "Probabilités et statistiques", en: "Probability and statistics" }, 2] ] },
-    { domain: { fr: "Données et statistiques", en: "Data and statistics" }, items: [
-      ["Python", 3], [{ fr: "KPI et tableaux de bord", en: "KPIs and dashboards" }, 3], ["SQL", 2], ["pandas, NumPy", 2],
-      [{ fr: "Tests d'hypothèses, inférence", en: "Hypothesis testing, inference" }, 2], ["Excel", 2], ["R", 3], ["Machine learning", 2] ] },
-    { domain: { fr: "Digitalisation et processus", en: "Digitalisation and processes" }, items: [
-      ["BPMN, Camunda Modeler", 3], [{ fr: "Analyse métier", en: "Business analysis" }, 3], ["UML, MERISE", 2],
-      [{ fr: "Gestion de projet, matrice RACI", en: "Project management, RACI" }, 2], [{ fr: "Méthodes agiles", en: "Agile methods" }, 2],
-      [{ fr: "Conduite du changement", en: "Change management" }, 2] ] },
-    { domain: { fr: "Produit et outils numériques", en: "Product and digital tools" }, items: [
-      [{ fr: "Design UX/UI (Figma)", en: "UX/UI design (Figma)" }, 2], ["React", 1], ["Flutter", 1],
-      ["Notion, Slack, Google Workspace, Canva", 3] ] }
-  ],
+
+  /* Cinq mondes, un seul fil : le fil ocre se dessine pendant le défilement */
+  worlds: {
+    kicker: { fr: "À la croisée de", en: "Where these meet" },
+    title: { fr: "Cinq mondes, un seul fil.", en: "Five worlds, one thread." },
+    center: { fr: "Solutions utiles", en: "Useful solutions" },
+    items: [
+      [{ fr: "Psychologie humaine", en: "Human psychology" }, { fr: "Comprendre les besoins et les comportements.", en: "Understanding needs and behaviour." }],
+      [{ fr: "Design UX", en: "UX design" }, { fr: "Rendre les parcours simples et clairs.", en: "Making journeys simple and clear." }],
+      [{ fr: "Développement web", en: "Web development" }, { fr: "Donner vie aux idées.", en: "Bringing ideas to life." }],
+      [{ fr: "Conception produit", en: "Product design" }, { fr: "Construire ce qui compte vraiment.", en: "Building what truly matters." }],
+      [{ fr: "Digitalisation des process", en: "Process digitalisation" }, { fr: "Faire gagner du temps aux équipes.", en: "Saving teams time." }]
+    ]
+  },
+
+  method: {
+    kicker: { fr: "Ma manière de travailler", en: "How I work" },
+    title: { fr: "Un problème, une méthode claire.", en: "One problem, one clear method." },
+    steps: [
+      [{ fr: "Écouter", en: "Listen" }, { fr: "Comprendre le vrai besoin.", en: "Understand the real need." }],
+      [{ fr: "Analyser", en: "Analyse" }, { fr: "Regarder les données et le contexte.", en: "Look at the data and the context." }],
+      [{ fr: "Concevoir", en: "Design" }, { fr: "Imaginer une solution simple.", en: "Imagine a simple solution." }],
+      [{ fr: "Construire", en: "Build" }, { fr: "Tester, ajuster, livrer.", en: "Test, adjust, deliver." }]
+    ],
+    quote: { fr: "Faire le lien entre les besoins métiers et les possibilités de la technologie.", en: "Linking business needs with what technology makes possible." }
+  },
+
   certifications: [
     [{ fr: "MOOC Gestion de projet, Centrale Lille (Rémi Bachelet) : certificat du parcours classique", en: "Project Management MOOC, Centrale Lille (Rémi Bachelet): certificate, core track" }, ""],
     [{ fr: "EF SET English Certificate : 61/100, niveau C1", en: "EF SET English Certificate: 61/100, C1 level" }, ""],
@@ -214,19 +259,37 @@ window.PORTFOLIO = {
   ],
 
   about: {
+    kicker: { fr: "À propos", en: "About" },
+    title: { fr: "Technique d'un côté, humain de l'autre.", en: "Technical on one side, human on the other." },
+    paragraphs: [
+      { fr: "Je suis en 2e année de Bachelor à SCITI (Sèmè City), une formation conçue avec l'appui du Groupe des Écoles Centrale. Sa nature pluridisciplinaire me donne une vision à la fois technique et métier de la transformation numérique.",
+        en: "I am in the second year of the Bachelor at SCITI (Sèmè City), a programme designed with support from Groupe des Écoles Centrale. Its multidisciplinary nature gives me both a technical and a business view of digital transformation." },
+      { fr: "Mon objectif : analyser des problèmes concrets et concevoir des solutions numériques utiles, en faisant le lien entre les besoins des équipes et ce que la technologie permet.",
+        en: "My goal: analyse real problems and design useful digital solutions, linking the needs of teams with what technology makes possible." }
+    ],
+    summary: { fr: "En résumé : un profil data et digitalisation qui part du terrain, raisonne avec rigueur et livre des solutions utiles.", en: "In short: a data and digitalisation profile that starts from the field, reasons rigorously and delivers useful solutions." },
+    motiveTitle: { fr: "Ce qui me motive", en: "What drives me" },
+    motive: [
+      { fr: "Les défis.", en: "Challenges." },
+      { fr: "Résoudre des problèmes.", en: "Solving problems." },
+      { fr: "Aider les autres.", en: "Helping others." },
+      { fr: "Les maths, la logique.", en: "Maths and logic." }
+    ],
+    seekTitle: { fr: "Ce que je cherche", en: "What I'm looking for" },
+    seek: {
+      fr: "Aider les organisations à améliorer leurs processus grâce aux données et à la technologie, et à répondre vraiment à leurs besoins. Concevoir des solutions qui règlent de vrais problèmes, et améliorer celles qui existent.",
+      en: "Helping organisations improve their processes through data and technology, and truly meet their needs. Designing solutions that solve real problems, and improving existing ones."
+    },
+    /* « Derrière le masque » : ce qui ne figure nulle part ailleurs sur le site (le caractère et les valeurs) */
     maskTitle: { fr: "Derrière le masque", en: "Behind the mask" },
-    maskHint: { fr: "Cliquez sur le masque pour découvrir qui je suis", en: "Click the mask to see who I am" },
+    maskHint: { fr: "Cliquez sur le masque pour découvrir ce que je défends.", en: "Click the mask to see what I stand for." },
     maskOn: { fr: "Remettre le masque", en: "Put the mask back on" },
     maskOff: { fr: "Retirer le masque", en: "Take the mask off" },
-    /* Brouillon à réécrire avec vos mots */
-    who: [
-      { fr: "Sous le masque, il y a Marlyse : une étudiante béninoise calme et observatrice, qui aime comprendre avant d'agir. J'écoute beaucoup, je pose des questions, puis je structure.",
-        en: "Behind the mask is Marlyse: a calm, observant student from Benin who likes to understand before acting. I listen a lot, ask questions, then bring structure." },
-      { fr: "Les maths m'ont appris la rigueur : modéliser un problème avant de le résoudre. Le basket m'a appris à jouer collectif et à décider vite. Mon super-pouvoir, c'est de relier les deux : voir les personnes derrière les chiffres.",
-        en: "Maths taught me rigour: model a problem before solving it. Basketball taught me teamwork and quick decisions. My superpower is linking the two: seeing the people behind the numbers." },
-      { fr: "Ce qui m'anime : l'analyse de données et la transformation digitale, à condition qu'elles servent un objectif concret de l'organisation et des personnes qui la font vivre.",
-        en: "What drives me: data analysis and digital transformation, as long as they serve a concrete goal for the organisation and the people who make it work." }
-    ],
+    maskLead: { fr: "Discrète, mais déterminée.", en: "Quiet, but determined." },
+    maskText: {
+      fr: "En groupe, je parle peu : je préfère observer. Derrière le masque, je suis curieuse, empathique et exigeante envers moi-même, et je ne m'arrête pas tant que la solution n'est pas juste.",
+      en: "In a group I speak little: I prefer to observe. Behind the mask I am curious, empathetic and demanding of myself, and I do not stop until the solution is right."
+    },
     valuesTitle: { fr: "Ce que je défends", en: "What I stand for" },
     values: [
       [{ fr: "L'éthique avant le profit", en: "Ethics before profit" }, { fr: "Le juste passe avant le rentable.", en: "What is right comes before what pays." }],
@@ -234,21 +297,13 @@ window.PORTFOLIO = {
       [{ fr: "Le respect", en: "Respect" }, { fr: "Différents, mais capables de travailler ensemble.", en: "Different, yet able to work together." }],
       [{ fr: "Apprendre en continu", en: "Continuous learning" }, { fr: "Chaque projet doit me faire progresser.", en: "Every project should help me grow." }]
     ],
-    pathTitle: { fr: "Mon cap", en: "Where I'm heading" },
-    path: [
-      [{ fr: "Aujourd'hui", en: "Today" }, { fr: "2e année du Bachelor Digitalisation & Sciences des données de SCITI (Sèmè City), une formation conçue avec l'appui du Groupe des Écoles Centrale.", en: "Second year of SCITI's Digitalisation & Data Science Bachelor (Sèmè City), a programme designed with support from Groupe des Écoles Centrale." }],
-      [{ fr: "Prochaine étape", en: "Next step" }, { fr: "Un stage ou une alternance, des certifications data, l'anglais professionnel et un réseau actif.", en: "An internship or work-study, data certifications, professional English and an active network." }],
-      [{ fr: "Vision", en: "Vision" }, { fr: "Concevoir des solutions digitales qui règlent de vrais problèmes, et améliorer celles qui existent pour qu'elles servent mieux les personnes qui les utilisent.", en: "Design digital solutions that solve real problems, and improve existing ones so they better serve the people who use them." }]
-    ],
     educationTitle: { fr: "Formation", en: "Education" },
     education: [
       ["2025 – 2029", { fr: "Bachelor Digitalisation & Sciences des données, SCITI, Sèmè City, Cotonou", en: "Bachelor in Digitalisation & Data Science, SCITI, Sèmè City, Cotonou" }],
       ["2024", { fr: "Baccalauréat série C, CSCPJC, Calavi", en: "Baccalaureate, maths and physics (série C), CSCPJC, Calavi" }]
     ],
     certTitle: { fr: "Certifications et langues", en: "Certifications and languages" },
-    languages: { fr: "Français, anglais (C1)", en: "French, English (C1)" },
-    interestsTitle: { fr: "En dehors des cours", en: "Outside class" },
-    interests: { fr: "Basket, lecture, veille numérique, voyages, musique.", en: "Basketball, reading, tech watch, travel, music." }
+    languages: { fr: "Français, anglais (C1)", en: "French, English (C1)" }
   },
 
   /* Section « Au-delà des cours » : un jeu de cartes, une animation par carte */
@@ -262,42 +317,23 @@ window.PORTFOLIO = {
       { scene: "reading", tag: { fr: "Lecture", en: "Reading" }, title: { fr: "Lire pour grandir", en: "Reading to grow" },
         labels: { fr: ["Dév. perso", "Éducation", "Science-fiction", "Polar"], en: ["Self-help", "Education", "Sci-fi", "Crime"] },
         text: { fr: "Développement personnel, éducation, science-fiction et polars : grandir, imaginer d'autres mondes, suivre un raisonnement jusqu'au bout.", en: "Self-development, education, science fiction and crime novels: growing, imagining other worlds, following reasoning to the end." } },
-      { scene: "radar", tag: { fr: "Curiosité", en: "Curiosity" }, title: { fr: "Veille numérique", en: "Tech watch" },
-        labels: { fr: ["IA", "Data", "No-code", "Cybersécurité"], en: ["AI", "Data", "No-code", "Security"] },
-        text: { fr: "Je suis l'actualité de la data, de l'IA et de la transformation digitale pour garder un temps d'avance.", en: "I follow news in data, AI and digital transformation to stay one step ahead." } },
-      { scene: "travel", tag: { fr: "Ouverture", en: "Openness" }, title: { fr: "Voyages", en: "Travel" },
-        labels: { fr: ["Cotonou", "Londres, un jour"], en: ["Cotonou", "London, one day"] },
-        text: { fr: "Découvrir d'autres cultures et d'autres façons de travailler. Destination rêvée : l'Angleterre.", en: "Discovering other cultures and ways of working. Dream destination: England." } },
       { scene: "music", tag: { fr: "Respiration", en: "Breathing space" }, title: { fr: "Musique", en: "Music" },
         text: { fr: "J'en ai joué ; aujourd'hui, la musique m'aide à me détendre et à retrouver ma concentration.", en: "I used to play; today music helps me unwind and refocus." } }
     ]
   },
 
-  /* Section « Pourquoi me choisir ? » : la loupe se pose sur l'argument survolé */
-  why: {
-    title: { fr: "Pourquoi me choisir ?", en: "Why choose me?" },
-    summary: { fr: "En résumé : un profil data et digitalisation qui part du terrain, raisonne avec rigueur et livre des solutions utiles.", en: "In short: a data and digitalisation profile that starts from the field, reasons rigorously and delivers useful solutions." },
-    items: [
-      { key: { fr: "Data × processus", en: "Data × process" }, title: { fr: "Je comprends le chiffre et le terrain", en: "I understand the numbers and the field" },
-        text: { fr: "Je relie l'analyse de données (Python, R, SQL) à la modélisation des processus (BPMN).", en: "I connect data analysis (Python, R, SQL) with process modelling (BPMN)." } },
-      { key: { fr: "Rigueur", en: "Rigour" }, title: { fr: "Je modélise avant de résoudre", en: "I model before I solve" },
-        text: { fr: "Formée aux maths (bac C, algèbre, optimisation linéaire), je pose le problème, puis je vérifie mes résultats.", en: "Trained in maths (science baccalaureate, algebra, linear optimisation), I frame the problem, then check my results." } },
-      { key: { fr: "Écoute", en: "Listening" }, title: { fr: "Je pars du besoin réel", en: "I start from real needs" },
-        text: { fr: "J'observe et je pose des questions avant de proposer une solution que les gens utiliseront vraiment.", en: "I observe and ask questions before proposing a solution people will actually use." } },
-      { key: { fr: "Progression", en: "Growth" }, title: { fr: "J'apprends vite et je partage", en: "I learn fast and share" },
-        text: { fr: "Bilingue français-anglais (C1), certifiée en data et en gestion de projet.", en: "Bilingual French-English (C1), certified in data and project management." } }
-    ]
-  },
-
   contact: {
-    reachTitle: { fr: "Me contacter", en: "Get in touch" },
-    followTitle: { fr: "Suivre mon travail", en: "Follow my work" },
-    locationLabel: { fr: "Localisation", en: "Location" },
-    title: { fr: "Travaillons ensemble", en: "Let's work together" },
+    kicker: { fr: "Contact", en: "Contact" },
+    title: { fr: "Un défi ? Parlons-en.", en: "A challenge? Let's talk." },
     text: {
-      fr: "Un stage en analyse de données ou en transformation digitale (mai à mi-août 2027), un projet étudiant ou une collaboration professionnelle ? Écrivez-moi : je réponds sous 48 heures.",
-      en: "An internship in data analysis or digital transformation (May to mid-August 2027), a student project or a professional collaboration? Email me: I reply within 48 hours."
-    }
+      fr: "Je suis ouverte aux projets, aux stages (mai à mi-août 2027) et aux collaborations autour des données et du numérique. Je réponds sous 48 heures.",
+      en: "I am open to projects, internships (May to mid-August 2027) and collaborations around data and digital work. I reply within 48 hours."
+    },
+    onlineTitle: { fr: "Mon portfolio en ligne", en: "My portfolio online" },
+    reachTitle: { fr: "Écrire", en: "Write" },
+    followTitle: { fr: "Me suivre", en: "Follow me" },
+    locationLabel: { fr: "Localisation", en: "Location" },
+    thanks: { fr: "Merci pour votre lecture.", en: "Thank you for reading." }
   },
 
   legal: {
@@ -313,7 +349,7 @@ window.PORTFOLIO = {
       [{ fr: "Vos droits", en: "Your rights" },
        { fr: "Conformément au Code du numérique du Bénin (livre V) et au RGPD pour les visiteurs de l'Union européenne, vous pouvez demander l'accès, la rectification ou la suppression d'un échange en écrivant à {email}. Vous pouvez aussi saisir l'APDP (Bénin) ou la CNIL (France).", en: "Under Benin's Digital Code (Book V) and the GDPR for visitors from the European Union, you can ask to access, correct or delete our exchanges by writing to {email}. You may also contact the APDP (Benin) or the CNIL (France)." }],
       [{ fr: "Liens externes et propriété", en: "External links and ownership" },
-       { fr: "Les liens vers LinkedIn ou GitHub mènent à des services soumis à leurs propres règles. Les textes et visuels de ce site sont la propriété de leur autrice ; les polices Inter Tight et JetBrains Mono sont sous licence SIL Open Font License.", en: "Links to LinkedIn or GitHub lead to services with their own policies. Texts and visuals belong to their author; the Inter Tight and JetBrains Mono fonts are under the SIL Open Font License." }]
+       { fr: "Les liens vers LinkedIn, GitHub ou Instagram mènent à des services soumis à leurs propres règles. Les textes et visuels de ce site sont la propriété de leur autrice ; les polices Poppins et League Spartan sont sous licence SIL Open Font License.", en: "Links to LinkedIn, GitHub or Instagram lead to services with their own policies. Texts and visuals belong to their author; the Poppins and League Spartan fonts are under the SIL Open Font License." }]
     ],
     hostMissing: { fr: "À compléter : nom, adresse et site de l'hébergeur.", en: "To be completed: host name, address and website." },
     updated: { fr: "Mise à jour le", en: "Last updated" }
