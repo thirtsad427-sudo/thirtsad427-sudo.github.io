@@ -48,7 +48,6 @@ window.PORTFOLIO = {
     figureLabel: { fr: "Sept méthodes qui structurent mon travail", en: "Seven methods that shape my work" },
     menu: { fr: "Menu", en: "Menu" },
     closeMenu: { fr: "Fermer le menu", en: "Close menu" },
-    print: { fr: "Version imprimable (PDF)", en: "Printable version (PDF)" },
     next: { fr: "Carte suivante", en: "Next card" },
     prev: { fr: "Carte précédente", en: "Previous card" },
     role: { fr: "Mon rôle", en: "My role" },
@@ -65,6 +64,7 @@ window.PORTFOLIO = {
     copied: { fr: "Adresse copiée", en: "Address copied" },
     copyFail: { fr: "Copie impossible : sélectionnez l'adresse à la main.", en: "Copy failed: select the address manually." },
     write: { fr: "Écrire un e-mail", en: "Send an email" },
+    gmail: { fr: "Ouvrir dans Gmail", en: "Open in Gmail" },
     legal: { fr: "Mentions légales et confidentialité", en: "Legal notice and privacy" },
     noCookies: { fr: "Ce site n'utilise ni cookie ni traceur.", en: "This site uses no cookies or trackers." },
     back: { fr: "Retour au portfolio", en: "Back to portfolio" }
@@ -329,11 +329,10 @@ window.PORTFOLIO = {
       fr: "Je suis ouverte aux projets, aux stages (mai à mi-août 2027) et aux collaborations autour des données et du numérique. Je réponds sous 48 heures.",
       en: "I am open to projects, internships (May to mid-August 2027) and collaborations around data and digital work. I reply within 48 hours."
     },
-    onlineTitle: { fr: "Mon portfolio en ligne", en: "My portfolio online" },
     reachTitle: { fr: "Écrire", en: "Write" },
     followTitle: { fr: "Me suivre", en: "Follow me" },
     locationLabel: { fr: "Localisation", en: "Location" },
-    thanks: { fr: "Merci pour votre lecture.", en: "Thank you for reading." }
+    together: { fr: "Travaillons ensemble.", en: "Let's work together." }
   },
 
   legal: {

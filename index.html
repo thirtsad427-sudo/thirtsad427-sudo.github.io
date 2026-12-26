@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="google-site-verification" content="ypSOJtZbFDM1IP4uEntH_Jortw2Lz_vKKAPKML2tEto" />
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,19 +203,15 @@
       <p class="lead" data-t="contact.text"></p>
       <div class="flex flex-wrap items-center gap-3 mb-8">
         <a class="btn btn-ocre" id="mailBtn" data-t="ui.write"></a>
+        <a class="btn no-print" id="gmailBtn" target="_blank" rel="noopener noreferrer" data-t="ui.gmail"></a>
         <button type="button" class="btn no-print" id="copyBtn" data-t="ui.copy"></button>
         <span class="text-sm text-muted" id="copyMsg" aria-live="polite"></span>
       </div>
       <p class="mail-line" id="mailLine"></p>
       <div class="social-wrap social-lg" id="contactSocial"></div>
-      <div class="online-block spot">
-        <p class="online-title" data-t="contact.onlineTitle"></p>
-        <p class="online-url" id="onlineUrl"></p>
-        <span class="ocre-bar" aria-hidden="true"></span>
-      </div>
       <p class="mt-8 flex items-center gap-3 text-muted" id="locationLine"></p>
     </div>
-    <p class="thanks" data-t="contact.thanks"></p>
+    <a class="thanks" id="workBand" data-t="contact.together"></a>
   </section>
 </main>
 
@@ -225,7 +220,6 @@
     <span id="copyright"></span>
     <a href="legal.html" data-t="ui.legal"></a>
     <span data-t="ui.noCookies"></span>
-    <button type="button" class="underline no-print" id="printBtn" data-t="ui.print"></button>
   </div>
 </footer>
 <noscript><p class="wrap py-6">JavaScript est nécessaire pour afficher ce portfolio. JavaScript is required to display this portfolio.</p></noscript>

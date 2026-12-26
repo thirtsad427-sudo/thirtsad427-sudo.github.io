@@ -274,18 +274,25 @@
   /* --- Contact --- */
   const renderContact = () => {
     $("mailBtn").href = mail;
+    $("gmailBtn").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(D.email)}&su=${encodeURIComponent(lang === "fr" ? "Prise de contact via votre portfolio" : "Contact via your portfolio")}`;
+    $("workBand").href = mail;
     $("mailLine").replaceChildren(link(D.email, mail));
     socialRow($("contactSocial"), false);
-    $("onlineUrl").textContent = D.url ? handleOf(D.url) : "";
     const i = el("span", "ico"); i.append(icon("pin"));
     $("locationLine").replaceChildren(i, `${tr(D.contact.locationLabel)}${lang === "fr" ? " : " : ": "}${tr(D.location)}`);
     $("copyright").textContent = `© ${new Date().getFullYear()} ${D.name}`;
   };
+  let copyTimer;
   $("copyBtn").addEventListener("click", async () => {
+    clearTimeout(copyTimer);
     try { await navigator.clipboard.writeText(D.email); $("copyMsg").textContent = tr(D.ui.copied); }
     catch { $("copyMsg").textContent = tr(D.ui.copyFail); }
+    copyTimer = setTimeout(() => { $("copyMsg").textContent = ""; }, 2500);
   });
-  $("printBtn").addEventListener("click", () => { unmasked = true; syncMask(); window.print(); });
+  /* Impression (Ctrl+P) : le texte du masque est montré le temps de l'impression, puis remis comme avant */
+  let maskBeforePrint = false;
+  window.addEventListener("beforeprint", () => { maskBeforePrint = unmasked; unmasked = true; syncMask(); });
+  window.addEventListener("afterprint", () => { unmasked = maskBeforePrint; syncMask(); });
 
   /* --- Référencement : données structurées « Person » générées depuis content.js --- */
   const injectSchema = () => {
