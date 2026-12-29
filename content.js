@@ -18,7 +18,7 @@ window.PORTFOLIO = {
 
   // Page légale : à remplir selon l'hébergeur choisi (voir README)
   host: { name: "GitHub, Inc. (GitHub Pages)", address: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA", url: "https://pages.github.com" },
-  updated: "2026-12-24",
+  updated: "2026-12-29",
 
   ui: {
     nav: [
@@ -73,8 +73,8 @@ window.PORTFOLIO = {
   /* Référencement : description affichée par les moteurs de recherche */
   seo: {
     description: {
-      fr: "Marlyse Dogble, étudiante en 2e année de Bachelor Digitalisation & Sciences des données à SCITI (Bénin). Projets, compétences et stage recherché de mai à mi-août 2027.",
-      en: "Marlyse Dogble, second-year Digitalisation & Data Science Bachelor student at SCITI (Benin). Projects, skills and an internship sought from May to mid-August 2027."
+      fr: "Marlyse Dogble, étudiante en 2e année de Bachelor Digitalisation & Sciences des données à SCITI (Bénin). Projets, compétences et stage recherché de juin à fin août 2027.",
+      en: "Marlyse Dogble, second-year Digitalisation & Data Science Bachelor student at SCITI (Benin). Projects, skills and an internship sought from June to the end of August 2027."
     }
   },
 
@@ -87,14 +87,14 @@ window.PORTFOLIO = {
       en: "Student in Digitalisation & Data Science. I like helping people solve their problems through digital tools."
     },
     sub: {
-      fr: "Je cherche un stage en analyse de données ou en transformation digitale, de mai à mi-août 2027, et je rejoins volontiers des projets entre étudiants ou avec des professionnels.",
-      en: "I am looking for an internship in data analysis or digital transformation, from May to mid-August 2027, and I am happy to join projects with students or professionals."
+      fr: "Je cherche un stage en analyse de données ou en transformation digitale, de juin à fin août 2027, et je rejoins volontiers des projets entre étudiants ou avec des professionnels.",
+      en: "I am looking for an internship in data analysis or digital transformation, from June to the end of August 2027, and I am happy to join projects with students or professionals."
     },
     ctaProjects: { fr: "Voir mes projets", en: "See my projects" },
     ctaContact: { fr: "Me contacter", en: "Contact me" },
     ctaCv: { fr: "Télécharger mon CV (PDF)", en: "Download my CV (PDF, French)" },
     facts: [
-      [{ fr: "Mai – août 2027", en: "May – Aug 2027" }, { fr: "Stage recherché", en: "Internship sought" }],
+      [{ fr: "Juin – août 2027", en: "Jun – Aug 2027" }, { fr: "Stage recherché", en: "Internship sought" }],
       ["C1", { fr: "Anglais, EF SET 61/100", en: "English, EF SET 61/100" }],
       ["Calavi", { fr: "Bénin", en: "Benin" }]
     ]
@@ -326,8 +326,8 @@ window.PORTFOLIO = {
     kicker: { fr: "Contact", en: "Contact" },
     title: { fr: "Un défi ? Parlons-en.", en: "A challenge? Let's talk." },
     text: {
-      fr: "Je suis ouverte aux projets, aux stages (mai à mi-août 2027) et aux collaborations autour des données et du numérique. Je réponds sous 48 heures.",
-      en: "I am open to projects, internships (May to mid-August 2027) and collaborations around data and digital work. I reply within 48 hours."
+      fr: "Je suis ouverte aux projets, aux stages (juin à fin août 2027) et aux collaborations autour des données et du numérique. Je réponds sous 48 heures.",
+      en: "I am open to projects, internships (June to the end of August 2027) and collaborations around data and digital work. I reply within 48 hours."
     },
     reachTitle: { fr: "Écrire", en: "Write" },
     followTitle: { fr: "Me suivre", en: "Follow me" },
